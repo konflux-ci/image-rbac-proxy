@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi10/go-toolset:10.3-1796015670
+FROM registry.access.redhat.com/ubi10/go-toolset:10.3-1796058447
 WORKDIR /opt/app-root/src
 COPY . .
 LABEL name="Konflux Image RBAC Proxy"
