@@ -62,7 +62,7 @@ func TestAuthzRejectsUnscopedPath(t *testing.T) {
 	t.Setenv("BACKEND_NAMESPACE", "namespace1")
 	paths := []string{
 		"/v2/namespace1/manifests/latest",
-		"/v2/namespace1/tenant/app/extra/manifests/latest",
+		"/v2/namespace1/tenant/app/extra/deeper/manifests/latest",
 		"/v2/namespace1/tenant/app/manifests/../../other/manifests/latest",
 	}
 	for _, path := range paths {
@@ -98,7 +98,7 @@ func TestAuthzInvalidNamespace(t *testing.T) {
 }
 
 func TestAuthz(t *testing.T) {
-	r := httptest.NewRequest("GET", "/v2/namespace1/tenant/app/manifests/latest", nil)
+	r := httptest.NewRequest("GET", "/v2/namespace1/tenant/app/image/manifests/latest", nil)
 	token := tests.GenToken(time.Now(), "bar")
 	r.Header.Set("Authorization", "Bearer "+token)
 	t.Setenv("BACKEND_NAMESPACE", "namespace1")

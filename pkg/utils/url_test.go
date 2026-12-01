@@ -3,15 +3,20 @@ package utils
 import "testing"
 
 func TestRepoFromPath(t *testing.T) {
-	const repo = "org/ns/comp"
+	repositories := []string{
+		"org/ns/comp",
+		"example-org/example-team/example-project/example-image",
+	}
 	operations := []string{"manifests", "blobs", "tags", "referrers"}
-	for _, operation := range operations {
-		t.Run(operation, func(t *testing.T) {
-			got := RepoFromPath("/v2/" + repo + "/" + operation + "/latest")
-			if got != repo {
-				t.Errorf("Expected repo %s, but got %s", repo, got)
-			}
-		})
+	for _, repository := range repositories {
+		for _, operation := range operations {
+			t.Run(repository+"/"+operation, func(t *testing.T) {
+				got := RepoFromPath("/v2/" + repository + "/" + operation + "/latest")
+				if got != repository {
+					t.Errorf("Expected repo %s, but got %s", repository, got)
+				}
+			})
+		}
 	}
 }
 
@@ -20,11 +25,13 @@ func TestRepoFromPathRejectsUnscopedPaths(t *testing.T) {
 		"/v2/",
 		"/v2/org/manifests/latest",
 		"/v2/org/ns/manifests/latest",
-		"/v2/org/ns/comp/extra/manifests/latest",
+		"/v2/org/ns/comp/extra/deeper/manifests/latest",
 		"/v2/org/ns/../manifests/latest",
 		"/v2/./ns/comp/manifests/latest",
 		"/v2/org/./comp/manifests/latest",
 		"/v2/org/ns/./manifests/latest",
+		"/v2/org/ns/comp/./manifests/latest",
+		"/v2/org/ns/comp/../manifests/latest",
 		"/v2/org/ns/comp/manifests/.",
 		"/v2/org/ns/comp/manifests/..",
 		"/v2/org/ns/comp/manifests/../../other/manifests/latest",
