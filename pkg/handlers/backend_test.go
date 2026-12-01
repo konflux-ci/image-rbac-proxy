@@ -51,7 +51,7 @@ func TestRegistryHandler(t *testing.T) {
 	}
 
 	origin := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		expected := "Bearer token-for-test-org/ns/comp"
+		expected := "Bearer token-for-test-org/ns/comp/image"
 		if r.Header.Get("Authorization") != expected {
 			t.Errorf("Incorrect Authorization %s", r.Header)
 		}
@@ -65,7 +65,7 @@ func TestRegistryHandler(t *testing.T) {
 			bp := BackendProxy{URL: origin.URL, Auth: auth}
 			BackendRegistry = &bp
 
-			r := httptest.NewRequest("GET", "/v2/org/ns/comp/manifests/latest", nil)
+			r := httptest.NewRequest("GET", "/v2/org/ns/comp/image/manifests/latest", nil)
 			rr := httptest.NewRecorder()
 			http.HandlerFunc(RegistryHandler).ServeHTTP(rr, r)
 			if rr.Code != tt.expectedStatus {
@@ -86,7 +86,7 @@ func TestRegistryHandlerRejectsUnscopedPath(t *testing.T) {
 
 	paths := []string{
 		"/v2/foobar/manifests/latest",
-		"/v2/org/ns/comp/extra/manifests/latest",
+		"/v2/org/ns/comp/extra/deeper/manifests/latest",
 		"/v2/org/ns/comp/manifests/../../other/manifests/latest",
 	}
 	for _, path := range paths {
