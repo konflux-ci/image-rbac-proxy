@@ -19,7 +19,7 @@ jobs:
           dockerfile: Dockerfile
   go-linters:
     name: Go linters
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Set up Go 1.x
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
@@ -47,7 +47,7 @@ jobs:
           skip-cache: true
   go:
     name: Check sources
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       id-token: write
     steps:
@@ -99,7 +99,7 @@ jobs:
   gitlint:
     if: github.event_name == 'pull_request'
     name: Run gitlint checks
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
